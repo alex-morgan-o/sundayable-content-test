@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sundayable Content Test</title>
+  <meta name="description" content="A temporary publishing test for Sundayable client content sites." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f7f4ee;
+      --ink: #171412;
+      --muted: #6f6860;
+      --line: #d9d2c7;
+      --accent: #800020;
+      --surface: #fffaf2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #171412;
+        --ink: #f8f2e8;
+        --muted: #b9ada2;
+        --line: #3a332d;
+        --surface: #201b17;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      padding: 32px;
+    }
+    main {
+      width: min(920px, 100%);
+      min-height: min(680px, calc(100dvh - 64px));
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgb(0 0 0 / 0.12);
+    }
+    header, footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    header { border-bottom: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); flex-wrap: wrap; }
+    section {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+      padding: clamp(32px, 7vw, 76px);
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(48px, 8vw, 92px);
+      letter-spacing: -0.075em;
+      line-height: 0.92;
+      max-width: 9ch;
+    }
+    p {
+      margin: 24px 0 0;
+      max-width: 36ch;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.5;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+      background: color-mix(in srgb, var(--surface), var(--paper) 38%);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    strong { color: var(--ink); font-weight: 650; }
+    .accent { color: var(--accent); }
+    @media (max-width: 760px) {
+      body { padding: 16px; }
+      main { border-radius: 20px; }
+      header, footer { padding: 18px; }
+      section { grid-template-columns: 1fr; padding: 28px 20px 36px; }
+      h1 { max-width: 10ch; }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="Sundayable publishing test page">
+    <header>
+      <span>Sundayable</span>
+      <span>content subdomain test</span>
+    </header>
+    <section>
+      <div>
+        <h1>Test page is live.</h1>
+        <p>This confirms the publishing path for future client sites under <span class="accent">content.sundayable.com</span>.</p>
+      </div>
+      <div class="panel" aria-label="deployment checks">
+        <div class="row"><span>DNS zone</span><strong>sundayable.com</strong></div>
+        <div class="row"><span>Subdomain root</span><strong>content.sundayable.com</strong></div>
+        <div class="row"><span>Hosting test</span><strong>GitHub Pages</strong></div>
+        <div class="row"><span>Status</span><strong>Ready for broker integration</strong></div>
+      </div>
+    </section>
+    <footer>
+      <span>Temporary verification page</span>
+      <span>No client data attached</span>
+    </footer>
+  </main>
+</body>
+</html>
